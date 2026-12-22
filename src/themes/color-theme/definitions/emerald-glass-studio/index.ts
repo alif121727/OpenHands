@@ -1,0 +1,193 @@
+import type { AgentServerUICssVariableName } from "#/styles/agent-server-ui-style-scope";
+import type { ColorThemeDefinition } from "../../types";
+
+// Emerald Glass Studio: midnight obsidian depths cut by a single emerald light.
+// Every neutral is a screen of the same green-black ink, so surfaces read as one
+// material instead of grey cards with a green accent stuck on. Mint is the only
+// active colour (focus, primary action, selected), cyan speaks for links and
+// informational notices, emerald fills selected chips and the deep insets.
+// "Glass" is built from layered surfaces, hairline borders and soft emerald
+// shadows — never backdrop-filter, which the Canvas style contract forbids.
+
+const EMERALD_SCALE = {
+  "--cool-grey-50": "#E5F0E8",
+  "--cool-grey-100": "#D3E3D8",
+  "--cool-grey-200": "#C0D4C6",
+  "--cool-grey-300": "#A9B9AE",
+  "--cool-grey-400": "#93A69A",
+  "--cool-grey-500": "#7E8F85",
+  "--cool-grey-600": "#5C6E63",
+  "--cool-grey-700": "#45564C",
+  "--cool-grey-800": "#2A3C31",
+  "--cool-grey-900": "#1D3026",
+  "--cool-grey-925": "#17251E",
+  "--cool-grey-950": "#101713",
+  "--cool-grey-975": "#0B100D",
+};
+
+const EMERALD_HEROUI = {
+  "--heroui-background": "145.71 17.95% 7.65%",
+  "--heroui-background-foreground": "138.75 22.22% 85.88%",
+  "--heroui-foreground-50": "144 18.52% 5.29%",
+  "--heroui-foreground-100": "145.71 17.95% 7.65%",
+  "--heroui-foreground-200": "150 23.33% 11.76%",
+  "--heroui-foreground-300": "148.42 24.68% 15.1%",
+  "--heroui-foreground-400": "143.33 17.65% 20%",
+  "--heroui-foreground-500": "144.71 10.97% 30.39%",
+  "--heroui-foreground-600": "143.33 8.91% 39.61%",
+  "--heroui-foreground-700": "142.5 6.45% 48.63%",
+  "--heroui-foreground-800": "142.11 9.64% 61.37%",
+  "--heroui-foreground-900": "138.75 10.26% 69.41%",
+  "--heroui-foreground": "138.75 10.26% 69.41%",
+  "--heroui-content1": "150 23.33% 11.76%",
+  "--heroui-content1-foreground": "136.36 26.83% 91.96%",
+  "--heroui-content2": "148.42 24.68% 15.1%",
+  "--heroui-content2-foreground": "138 18.87% 79.22%",
+  "--heroui-content3": "143.33 17.65% 20%",
+  "--heroui-content3-foreground": "138.75 10.26% 69.41%",
+  "--heroui-content4": "144.71 10.97% 30.39%",
+  "--heroui-content4-foreground": "142.11 9.64% 61.37%",
+  "--heroui-default-50": "144 18.52% 5.29%",
+  "--heroui-default-100": "145.71 17.95% 7.65%",
+  "--heroui-default-200": "150 23.33% 11.76%",
+  "--heroui-default-300": "148.42 24.68% 15.1%",
+  "--heroui-default-400": "143.33 17.65% 20%",
+  "--heroui-default-500": "144.71 10.97% 30.39%",
+  "--heroui-default-600": "143.33 8.91% 39.61%",
+  "--heroui-default-700": "142.5 6.45% 48.63%",
+  "--heroui-default-800": "142.11 9.64% 61.37%",
+  "--heroui-default-900": "138.75 10.26% 69.41%",
+  "--heroui-default-foreground": "138.75 22.22% 85.88%",
+  "--heroui-default": "143.33 17.65% 20%",
+  "--heroui-primary": "161.57 61.45% 51.18%",
+  "--heroui-primary-foreground": "144 18.52% 5.29%",
+  "--heroui-focus": "161.57 61.45% 51.18%",
+  "--heroui-success": "152.69 55.37% 52.55%",
+  "--heroui-success-foreground": "144 18.52% 5.29%",
+  "--heroui-warning": "39.13 74.19% 63.53%",
+  "--heroui-warning-foreground": "144 18.52% 5.29%",
+  "--heroui-danger": "0 78.95% 70.2%",
+  "--heroui-danger-foreground": "0 30% 7%",
+  "--heroui-divider": "143.33 17.65% 20%",
+};
+
+const EMERALD_TOKENS: Partial<Record<AgentServerUICssVariableName, string>> = {
+  "--oh-color-primary": "#36CFA0",
+  "--oh-color-logo": "#36CFA0",
+  "--oh-color-base": "#101713",
+  "--oh-color-base-secondary": "#17251E",
+  "--oh-color-danger": "#EF7777",
+  "--oh-color-success": "#43C98C",
+  "--oh-feedback-error": "#EF7777",
+  "--oh-feedback-success": "#43C98C",
+  "--oh-feedback-warning": "#E7B75D",
+  "--oh-markdown-alert-note": "#7FD8E8",
+  "--oh-markdown-alert-tip": "#43C98C",
+  "--oh-markdown-alert-important": "#B9A6FF",
+  "--oh-markdown-alert-warning": "#E7B75D",
+  "--oh-markdown-alert-caution": "#FF9C9C",
+  "--oh-color-basic": "#93A69A",
+  "--oh-color-tertiary": "#2A3C31",
+  "--oh-color-tertiary-light": "#A9B9AE",
+  "--oh-color-content": "#D3E3D8",
+  "--oh-color-content-2": "#E5F0E8",
+  "--oh-background": "#101713",
+  "--oh-foreground": "#E5F0E8",
+  "--oh-contrast": "#FFFFFF",
+  "--oh-contrast-foreground": "#0B100D",
+  "--oh-surface": "#17251E",
+  "--oh-surface-foreground": "#E5F0E8",
+  "--oh-surface-raised": "#1D3026",
+  "--oh-surface-deep": "#0B100D",
+  "--oh-overlay": "#17251E",
+  "--oh-overlay-foreground": "#E5F0E8",
+  "--oh-modal-title-foreground": "#FFFFFF",
+  "--oh-modal-description-foreground": "#A9B9AE",
+  "--oh-muted": "#93A69A",
+  "--oh-text-secondary": "#A9B9AE",
+  "--oh-text-tertiary": "#C0D4C6",
+  "--oh-text-dim": "#86978C",
+  "--oh-text-subtle": "#8A9B90",
+  "--oh-interactive-hover": "#2A3C31",
+  "--oh-interactive-hover-low": "#1D3026",
+  "--oh-interactive-active": "#2A3C31",
+  "--oh-interactive-selected": "#35483C",
+  // Selected chips are the one place emerald shows as a fill, not a line.
+  "--oh-chip-selected": "#0F3D33",
+  "--oh-chip-selected-hover": "color-mix(in srgb, #0F3D33 82%, #E5F0E8)",
+  "--oh-chip-quiet-hover":
+    "color-mix(in srgb, var(--oh-contrast) 8%, transparent)",
+  "--oh-chip-locked": "color-mix(in srgb, var(--oh-contrast) 8%, transparent)",
+  "--oh-chip-border": "#2A3C31",
+  "--oh-chip-border-hover": "#3C5346",
+  "--oh-chip-open-border":
+    "color-mix(in srgb, var(--oh-focus) 50%, var(--oh-border))",
+  "--oh-context-window-foreground": "#E5F0E8",
+  "--oh-scrollbar": "rgba(126, 143, 133, 0.32)",
+  "--oh-scrollbar-hover": "rgba(126, 143, 133, 0.55)",
+  "--oh-default": "#1D3026",
+  "--oh-default-foreground": "#E5F0E8",
+  // Primary action is mint on ink: the brightest emerald in the palette.
+  "--oh-accent": "#36CFA0",
+  "--oh-accent-foreground": "#08120E",
+  "--oh-success": "#43C98C",
+  "--oh-success-foreground": "#08120E",
+  "--oh-warning": "#E7B75D",
+  "--oh-warning-foreground": "#08120E",
+  "--oh-danger": "#EF7777",
+  "--oh-danger-foreground": "#1A0B0B",
+  "--oh-segment": "#17251E",
+  "--oh-segment-foreground": "#E5F0E8",
+  "--oh-border": "#35483C",
+  "--oh-border-input": "#3C5346",
+  "--oh-border-subtle": "#22332A",
+  "--oh-separator": "rgba(53, 72, 60, 0.65)",
+  "--oh-divider": "var(--oh-border-subtle)",
+  "--oh-focus": "#36CFA0",
+  "--oh-status-success": "#43C98C",
+  "--oh-status-error": "#EF7777",
+  "--oh-link": "#7FD8E8",
+  "--oh-info": "#55C9DD",
+  "--oh-success-soft":
+    "color-mix(in srgb, var(--oh-color-success) 12%, transparent)",
+  "--oh-success-soft-foreground":
+    "color-mix(in srgb, var(--oh-color-success) 60%, #FFFFFF)",
+  "--oh-warning-soft": "color-mix(in srgb, var(--oh-warning) 12%, transparent)",
+  "--oh-warning-soft-foreground":
+    "color-mix(in srgb, var(--oh-warning) 60%, #FFFFFF)",
+  "--oh-danger-soft":
+    "color-mix(in srgb, var(--oh-color-danger) 12%, transparent)",
+  "--oh-danger-soft-foreground":
+    "color-mix(in srgb, var(--oh-color-danger) 60%, #FFFFFF)",
+  "--oh-info-soft": "color-mix(in srgb, var(--oh-info) 12%, transparent)",
+  "--oh-info-soft-foreground":
+    "color-mix(in srgb, var(--oh-info) 60%, #FFFFFF)",
+  "--oh-bg-dark": "#101713",
+  "--oh-bg-light": "#17251E",
+  "--oh-bg-input": "#17251E",
+  "--oh-bg-workspace": "#0D1310",
+  "--oh-text-editor-base": "#93A69A",
+  "--oh-text-editor-active": "#E5F0E8",
+  "--oh-bg-editor-sidebar": "#121C17",
+  "--oh-bg-editor-active": "#1D3026",
+  "--oh-border-editor-sidebar": "#2A3C31",
+  "--oh-bg-neutral-muted": "rgba(126, 143, 133, 0.10)",
+  // Glass: soft depth instead of blur. Radii are a touch softer than the
+  // default 8px so panels read as cut glass rather than boxes.
+  "--oh-radius": "10px",
+  "--oh-field-radius": "10px",
+  "--oh-surface-shadow":
+    "0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px -12px rgba(54, 207, 160, 0.22)",
+  "--oh-overlay-shadow":
+    "0 24px 60px -20px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(54, 207, 160, 0.10)",
+  "--oh-field-shadow":
+    "0 0 0 1px rgba(54, 207, 160, 0.10), 0 12px 32px -18px rgba(54, 207, 160, 0.38)",
+};
+
+export const emeraldGlassStudio: ColorThemeDefinition = {
+  label: "Emerald Glass Studio",
+  appearance: "dark",
+  scale: EMERALD_SCALE,
+  heroui: EMERALD_HEROUI,
+  tokens: EMERALD_TOKENS,
+};
