@@ -81,6 +81,29 @@ const paper: ITheme = {
   selectionBackground: "rgba(154, 38, 22, 0.18)",
 };
 
+// Emerald Glass Studio: every ANSI slot is an ink from the palette, sitting on
+// the deep green-black terminal surface. Blue slots speak cyan, since the
+// palette has no blue voice.
+const emeraldGlass: ITheme = {
+  black: "#2A3C31",
+  red: "#EF7777",
+  green: "#43C98C",
+  yellow: "#E7B75D",
+  blue: "#55C9DD",
+  magenta: "#B9A6FF",
+  cyan: "#7FD8E8",
+  white: "#C0D4C6",
+  brightBlack: "#7E8F85",
+  brightRed: "#FF9C9C",
+  brightGreen: "#6FE8B4",
+  brightYellow: "#F5D08A",
+  brightBlue: "#8FE3F0",
+  brightMagenta: "#D3C4FF",
+  brightCyan: "#A8ECF5",
+  brightWhite: "#E5F0E8",
+  selectionBackground: "rgba(54, 207, 160, 0.22)",
+};
+
 const palettes: Record<ColorThemeKey, ITheme> = {
   "openhands-deepsea": dark,
   "openhands-neutral": dark,
@@ -88,6 +111,7 @@ const palettes: Record<ColorThemeKey, ITheme> = {
   "light-plus": light,
   "solarized-light": solarized,
   paper,
+  "emerald-glass-studio": emeraldGlass,
 };
 
 export function getTerminalTheme(

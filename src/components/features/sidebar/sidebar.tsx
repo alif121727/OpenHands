@@ -323,7 +323,7 @@ export function Sidebar() {
         className={cn(
           "max-md:hidden relative flex bg-canvas-base flex-col min-h-0 sidebar-text-scale",
           !isResizingSidebar && "transition-sidebar-width duration-200",
-          "md:border-r md:border-border md:h-full",
+          "md:border-r md:border-border md:h-full shadow-surface",
           collapsed
             ? "md:w-15 md:min-w-15 md:px-2.5"
             : "md:sidebar-expanded-width pb-2 md:pl-2.5 md:pr-0",

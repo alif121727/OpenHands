@@ -54,6 +54,7 @@
   --color-field-border-invalid: var(--oh-color-danger);
   --shadow-overlay: var(--overlay-shadow);
   --shadow-field: var(--field-shadow);
+  --shadow-surface: var(--surface-shadow);
   --radius-field: var(--field-radius, calc(var(--radius) * 1.5));
   --border-width-field: var(--field-border-width, var(--border-width));
   --ease-smooth: ease;

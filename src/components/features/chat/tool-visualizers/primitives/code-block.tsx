@@ -67,6 +67,7 @@ export function CodeBlock({
         // The theme sets 13px inline; match the 12px step text instead.
         fontSize: "0.75rem",
         lineHeight: "1.125rem",
+        boxShadow: "var(--surface-shadow)",
         ...(wrapLongLines ? { whiteSpace: "pre-wrap" } : {}),
       }}
       codeTagProps={{

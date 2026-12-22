@@ -68,6 +68,7 @@ const MONACO_THEME_NAMES: Record<ColorThemeKey, string> = {
   "light-plus": "openhands-diff-light-plus",
   "solarized-light": "openhands-diff-solarized-light",
   paper: "openhands-diff-paper",
+  "emerald-glass-studio": "openhands-diff-emerald-glass",
 };
 
 const beforeMount = (monaco: Monaco) => {
@@ -167,6 +168,40 @@ const beforeMount = (monaco: Monaco) => {
       "diffEditor.border": "#CABCA6",
       "editorUnnecessaryCode.border": "#00000000",
       "editorUnnecessaryCode.opacity": "rgba(36, 28, 23, 0.45)",
+    },
+  });
+
+  monaco.editor.defineTheme("openhands-diff-emerald-glass", {
+    base: "vs-dark",
+    inherit: true,
+    rules: [
+      { token: "", foreground: "E5F0E8" },
+      { token: "comment", foreground: "8A9B90", fontStyle: "italic" },
+      { token: "keyword", foreground: "36CFA0", fontStyle: "bold" },
+      { token: "string", foreground: "9FE0B0" },
+      { token: "number", foreground: "E7B75D" },
+      { token: "type", foreground: "7FD8E8" },
+      { token: "delimiter", foreground: "A9B9AE" },
+    ],
+    colors: {
+      "editor.background": "#0B100D",
+      "editor.foreground": "#E5F0E8",
+      "editorLineNumber.foreground": "#7E8F85",
+      "editorLineNumber.activeForeground": "#E5F0E8",
+      "editor.selectionBackground": "#36CFA033",
+      "editor.inactiveSelectionBackground": "#36CFA01F",
+      "editor.lineHighlightBackground": "#17251E",
+      "editorGutter.background": "#0B100D",
+      "editorBracketHighlight.foreground1": "#36CFA0",
+      "editorBracketHighlight.foreground2": "#55C9DD",
+      "editorBracketHighlight.foreground3": "#E7B75D",
+      "diffEditor.insertedTextBackground": "#43C98C26",
+      "diffEditor.removedTextBackground": "#EF777726",
+      "diffEditor.insertedLineBackground": "#0F3D3355",
+      "diffEditor.removedLineBackground": "#3A1D1D66",
+      "diffEditor.border": "#22332A",
+      "editorUnnecessaryCode.border": "#00000000",
+      "editorUnnecessaryCode.opacity": "rgba(229, 240, 232, 0.45)",
     },
   });
 };

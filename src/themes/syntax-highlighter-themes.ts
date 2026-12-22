@@ -49,6 +49,50 @@ const paper: typeof vs = {
   italic: { fontStyle: "italic" },
 };
 
+// Emerald Glass Studio sets code in the same ink: mint reserved words, cyan
+// calls, amber literals, faded green comments — all on the deepest inset.
+const emeraldGlass: typeof vs = {
+  'code[class*="language-"]': {
+    ...vs['code[class*="language-"]'],
+    color: "#E5F0E8",
+  },
+  'pre[class*="language-"]': {
+    ...vs['pre[class*="language-"]'],
+    color: "#E5F0E8",
+    backgroundColor: "#0B100D",
+    border: "1px solid #22332A",
+  },
+  comment: { color: "#8A9B90", fontStyle: "italic" },
+  prolog: { color: "#8A9B90" },
+  doctype: { color: "#8A9B90" },
+  cdata: { color: "#8A9B90" },
+  punctuation: { color: "#A9B9AE" },
+  operator: { color: "#A9B9AE" },
+  keyword: { color: "#36CFA0", fontWeight: "bold" },
+  atrule: { color: "#36CFA0", fontWeight: "bold" },
+  tag: { color: "#36CFA0", fontWeight: "bold" },
+  deleted: { color: "#EF7777" },
+  string: { color: "#9FE0B0" },
+  char: { color: "#9FE0B0" },
+  inserted: { color: "#43C98C" },
+  "attr-value": { color: "#9FE0B0" },
+  number: { color: "#E7B75D" },
+  boolean: { color: "#E7B75D" },
+  constant: { color: "#E7B75D" },
+  symbol: { color: "#E7B75D" },
+  function: { color: "#7FD8E8" },
+  "class-name": { color: "#7FD8E8" },
+  builtin: { color: "#55C9DD" },
+  selector: { color: "#C0D4C6" },
+  property: { color: "#C0D4C6" },
+  "attr-name": { color: "#C0D4C6" },
+  url: { color: "#7FD8E8" },
+  regex: { color: "#E7B75D" },
+  important: { color: "#E7B75D", fontWeight: "bold" },
+  bold: { fontWeight: "bold" },
+  italic: { fontStyle: "italic" },
+};
+
 // Exhaustive: adding a Canvas theme requires an explicit syntax palette.
 const SYNTAX_THEMES: Record<ColorThemeKey, typeof vs> = {
   "openhands-deepsea": vscDarkPlus,
@@ -57,6 +101,7 @@ const SYNTAX_THEMES: Record<ColorThemeKey, typeof vs> = {
   "light-plus": vs,
   "solarized-light": solarizedlight,
   paper,
+  "emerald-glass-studio": emeraldGlass,
 };
 
 export function getSyntaxHighlighterTheme(theme: ColorThemeKey) {
